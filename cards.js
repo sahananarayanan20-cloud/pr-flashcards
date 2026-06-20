@@ -432,4 +432,95 @@ const cards = [
     front: "What is the rule on financial assistance to clients in litigation? ABA vs. CA?",
     back: "<strong>ABA:</strong> lawyer may NOT provide financial assistance to a client in connection with litigation, EXCEPT: (1) advancing <strong>court costs and litigation expenses</strong> in contingency cases (repayment contingent on outcome); (2) paying court costs for <strong>indigent clients</strong> (no repayment required); pro bono/clinic clients may receive modest gifts for food, rent, transport, medicine.<br><strong>CA:</strong> lawyer may NOT pay any personal or business expenses of the client (stricter than ABA). BUT CA allows a lawyer to <strong>lend money</strong> to the client for any purpose AFTER employment begins, if the client gives a <strong>written IOU</strong>.<br>Key trap: CA's loan rule is more permissive in one way (any purpose) but requires a written promise to repay."
   }
+  // BATCH 8 — Missing Rules & Sub-Rules (Audit Additions)
+  {
+    id: 71,
+    topic: "Duty of Loyalty — Former Client Conflicts",
+    front: "What is the rule on representing a new client against a FORMER client?",
+    back: "A lawyer may NOT represent a new client in the <strong>same or substantially related matter</strong> in which the new client's interests are <strong>materially adverse</strong> to the former client, unless the former client gives: <strong>ABA:</strong> informed consent, confirmed in writing. <strong>CA:</strong> informed written consent.<br>'Substantially related' means the matters involve the same transaction or legal dispute, or there is a substantial risk the lawyer acquired confidential information in the prior matter that could be used against the former client.<br>Key trap: unlike current client conflicts, former client conflicts only require material adversity — not direct adversity."
+  },
+  {
+    id: 72,
+    topic: "Duty of Loyalty — Government Employee Conflicts",
+    front: "What are the conflict rules for former and current government employee lawyers?",
+    back: "<strong>Former government employee:</strong> may NOT represent a private client in a matter in which the lawyer <strong>participated personally and substantially</strong> as a government employee, unless the government agency gives informed consent (ABA: confirmed in writing; CA: informed written consent).<br><strong>Current government employee:</strong> may NOT participate in a matter in which the lawyer <strong>participated personally and substantially</strong> while in private practice, unless the government agency gives informed consent.<br>Key trap: the same 'personally and substantially' standard applies to both. The rule applies regardless of whether the lawyer is taking a position adverse to the government."
+  },
+  {
+    id: 73,
+    topic: "Duty of Loyalty — Sexual Relations with Client",
+    front: "What is the rule on sexual relations with a client? ABA vs. CA?",
+    back: "<strong>ABA:</strong> a lawyer may NOT have sexual relations with a client UNLESS a consensual sexual relationship existed <strong>before</strong> the attorney-client relationship commenced.<br><strong>CA:</strong> same rule, BUT the ban does NOT apply to the lawyer's <strong>spouse or registered domestic partner</strong>. CA also defines sexual relations broadly as sexual intercourse or the touching of an intimate part for the purpose of sexual arousal, gratification, or abuse.<br>Key trap: this conflict is <strong>personal</strong> to the lawyer and is NOT imputed to the lawyer's firm."
+  },
+  {
+    id: 74,
+    topic: "Duty of Loyalty — Proprietary Interest, ABA vs. CA",
+    front: "What is the rule on a lawyer acquiring a proprietary interest in a client's case?",
+    back: "<strong>ABA:</strong> a lawyer may NOT acquire a <strong>proprietary interest in the cause of action or subject matter of the litigation</strong>, EXCEPT: (1) a lien to secure the lawyer's fees; (2) a reasonable contingency fee in a civil case.<br><strong>CA:</strong> does NOT have an equivalent proprietary interest rule. Instead, CA analyzes this under the <strong>business transactions with client rule</strong>. CA does allow liens to secure fees if it complies with business transaction rules. CA does NOT allow <strong>retaining liens</strong>.<br>Key trap: under ABA, if the lawyer's interest is related to the litigation itself (e.g., % of the lawsuit), the proprietary interest rule applies. If the interest is unrelated to the litigation (e.g., stock in client's company), the business transaction rule applies."
+  },
+  {
+    id: 75,
+    topic: "Duty of Loyalty — CA No-Risk Disclosure Rule",
+    front: "Under CA, when must a lawyer disclose a relationship even if there is NO significant risk to the representation?",
+    back: "<strong>CA only:</strong> even if there is NO significant risk of material limitation, a lawyer must provide <strong>written disclosure</strong> if the lawyer has any of the following relationships with a party or witness in the matter: (1) a <strong>personal, professional, business, or financial relationship</strong>; (2) is <strong>related to or lives with</strong> the party or witness; or (3) has an <strong>intimate relationship</strong> with the party or witness.<br>Key trap: this is unique to CA — ABA only requires disclosure when there IS a significant risk. Under CA, the mere existence of a relationship triggers a disclosure obligation even without any actual risk."
+  },
+  {
+    id: 76,
+    topic: "Duty to Communicate — Key Rules",
+    front: "What are the key rules under the duty to communicate?",
+    back: "A lawyer must: (1) <strong>promptly inform</strong> the client of any decision or circumstance requiring the client's informed consent; (2) keep the client <strong>reasonably informed</strong> about the status of the matter; (3) <strong>promptly respond</strong> to reasonable requests for information; (4) explain matters so the client can make <strong>informed decisions</strong>.<br><strong>CA specifically:</strong> lawyer must notify the client of any offer to plead guilty/no contest in a criminal matter, and any written settlement offer in a civil matter. Lawyer must also notify client of funds received on client's behalf <strong>within 14 days</strong>.<br>Exception: lawyer may delay communication if the lawyer reasonably believes the client would react in a way that may cause <strong>imminent harm</strong> to the client or others."
+  },
+  {
+    id: 77,
+    topic: "Fees — Fee Dispute Arbitration, ABA vs. CA",
+    front: "What is the rule on fee dispute arbitration? ABA vs. CA?",
+    back: "<strong>CA:</strong> a lawyer is <strong>required to notify</strong> the client of their right to mandatory fee dispute arbitration before suing the client for fees. The client may <strong>elect arbitration</strong> as of right, unless both parties agreed in writing to mandatory arbitration at the outset.<br><strong>ABA:</strong> arbitration is only required if such a procedure has been established as mandatory by a <strong>state bar or law</strong> — ABA itself does not mandate it.<br>Key trap: under CA, the client gets to choose arbitration — the lawyer cannot force it, but the lawyer also cannot sue for fees without first giving the client notice of this right."
+  },
+  {
+    id: 78,
+    topic: "Duty of Loyalty — Sale of Law Practice, ABA vs. CA",
+    front: "What are the rules on selling a law practice? ABA vs. CA?",
+    back: "<strong>ABA:</strong> sale of the <strong>entire practice</strong> (or an entire area of practice) is permitted if: (1) the selling lawyer ceases to practice law <strong>in the geographic area</strong>; (2) the selling lawyer exercises good faith in finding a buyer; (3) client fees are not increased; (4) notice is provided to clients.<br><strong>CA:</strong> sale of <strong>substantially all</strong> of the practice is permitted — does NOT require cessation of practice in the geographic area. CA also does not require sale of the entire practice.<br>Key trap: ABA requires selling the ENTIRE practice and stopping practice in that area; CA only requires substantially all and has no geographic restriction."
+  },
+  {
+    id: 79,
+    topic: "Duty of Fairness — Honesty to Third Parties",
+    front: "What is the duty of honesty when a lawyer deals with third parties (not the tribunal)?",
+    back: "When representing a client, a lawyer must NOT knowingly: (1) make a <strong>false statement of material fact or law</strong> to a third person; (2) <strong>fail to disclose a material fact</strong> when disclosure is necessary to avoid assisting a criminal or fraudulent act by the client (unless prohibited by the duty of confidentiality).<br>Key trap: this is distinct from the duty of candor to the tribunal — the duty of candor applies to courts; the duty of honesty to third parties applies to opposing counsel, opposing parties, and others. The duty of honesty to third parties does NOT require disclosing all facts — only prohibits active misrepresentation and fraud-assisting omissions."
+  },
+  {
+    id: 80,
+    topic: "Duty of Loyalty — Noncompete Agreements",
+    front: "Can a lawyer enter a noncompete agreement restricting their right to practice after leaving a firm?",
+    back: "<strong>No</strong> — a lawyer may NOT offer or enter into a <strong>partnership, employment, or separation agreement</strong> that restricts the lawyer's right to practice law after termination of the relationship. A lawyer also may NOT enter into an agreement with a client that <strong>restricts the lawyer's right to practice</strong>.<br><strong>Exception:</strong> the rule does NOT apply to agreements for <strong>retirement benefits</strong> — a lawyer may accept retirement benefits even if conditioned on not competing.<br>Key trap: noncompete clauses are common in many professions but are categorically prohibited for lawyers — even if the lawyer agreed to them voluntarily."
+  },
+  {
+    id: 81,
+    topic: "Duty of Loyalty — Compensation from Third Parties",
+    front: "A third party (e.g., an insurance company) wants to pay a lawyer to represent a client. Is this allowed?",
+    back: "Yes, but only if ALL three conditions are met: (1) the client gives <strong>informed consent</strong> (ABA) / <strong>informed written consent</strong> (CA); (2) there is <strong>no interference</strong> with the lawyer's independent professional judgment or the lawyer-client relationship; (3) information relating to the representation remains <strong>confidential</strong>.<br>Key trap: the classic scenario is an insurance company paying a lawyer to defend the insured — CA specifically allows this arrangement. The lawyer's duty of loyalty runs to the <strong>insured (client)</strong>, not the insurance company, even though the insurer is paying."
+  },
+  {
+    id: 82,
+    topic: "Duty of Loyalty — Between Current Clients, Direct Adversity",
+    front: "Lawyer represents Client A in a contract dispute. Client B (also a current client in an unrelated matter) wants to sue Client A. Can the lawyer represent Client B?",
+    back: "<strong>No</strong> — representing Client B against Client A would be <strong>directly adverse</strong> to a current client, which is a concurrent conflict of interest. This applies even if the two matters are completely unrelated.<br>Exception: the lawyer may proceed ONLY if: (1) lawyer reasonably believes they can provide competent and diligent representation to each; (2) not prohibited by law; (3) no claims by one client against the other in the same proceeding; AND (4) both clients give informed consent (ABA: confirmed in writing; CA: informed written consent).<br>Key trap: even economic adversity between two clients in unrelated matters can trigger this rule — it is not limited to litigation."
+  },
+  {
+    id: 83,
+    topic: "Duty of Loyalty — Prospective Client Conflicts",
+    front: "A prospective client consults Lawyer but does not hire them. Can the lawyer later represent someone adverse to that prospective client?",
+    back: "<strong>CA:</strong> the former client conflict rules apply if the lawyer <strong>acquired confidential information</strong> from the prospective client.<br><strong>ABA:</strong> the conflict rules apply if the lawyer acquired information that <strong>could be significantly harmful</strong> to the prospective client.<br>The conflict can be waived by both the affected client and the prospective client with informed consent. It is also subject to imputed disqualification and screening procedures.<br>Key trap: the prospective client conflict is triggered by the type of information shared, not just the fact of a consultation — CA is broader (any confidential information) vs. ABA (significantly harmful information)."
+  },
+  {
+    id: 84,
+    topic: "Professional Integrity — Grounds for Discipline",
+    front: "What conduct can subject a lawyer to discipline beyond violation of the PR rules themselves?",
+    back: "<strong>ABA:</strong> a lawyer may be disciplined for: (1) violating or knowingly assisting/inducing a violation of the rules; (2) committing a <strong>criminal act</strong> that reflects adversely on honesty, trustworthiness, or fitness as a lawyer; (3) engaging in conduct involving <strong>dishonesty, fraud, deceit, or misrepresentation</strong>; (4) conduct <strong>prejudicial to the administration of justice</strong>.<br><strong>CA additionally:</strong> committing an act involving <strong>moral turpitude, dishonesty, or corruption</strong>; no harassment or discrimination; no threats to gain civil advantage (threat rule); no suggesting ability to improperly influence a government official.<br>Key trap: a lawyer can be disciplined for conduct outside the practice of law (e.g., personal criminal conduct) if it reflects on fitness as a lawyer."
+  },
+  {
+    id: 85,
+    topic: "Professional Integrity — Duty to Maintain Professional Independence",
+    front: "What restrictions exist on a lawyer forming a partnership or professional corporation with non-lawyers?",
+    back: "A lawyer may NOT form a <strong>partnership with a non-lawyer</strong> if ANY of the partnership activities constitute the practice of law.<br>A lawyer may NOT practice law in a <strong>professional corporation or for-profit association</strong> if a non-lawyer has any: (1) ownership interest; (2) position of management; or (3) ability to <strong>direct or control</strong> the lawyer's professional judgment.<br><strong>CA:</strong> officers, directors, and shareholders of a CA law corporation rendering legal services must be <strong>active members of the State Bar</strong>.<br>Key trap: a non-lawyer may work FOR a law firm (as staff, paralegal, etc.) but may NOT own or control it."
+  }
 ];
