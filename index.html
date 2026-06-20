@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PR Flashcards — California Bar Exam</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      color: #1a1a2e;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Score bar */
+    .score-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .score-got { color: #2ecc71; }
+    .score-missed { color: #e74c3c; }
+    .score-left { color: #888; }
+
+    /* Progress */
+    .progress-wrap {
+      width: 100%;
+      max-width: 640px;
+      background: #dde1e9;
+      border-radius: 99px;
+      height: 6px;
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 0.4s ease;
+    }
+
+    /* Topic badge */
+    .topic-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #764ba2;
+      background: #ede9f8;
+      border-radius: 99px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+      text-align: center;
+      max-width: 640px;
+    }
+
+    /* Card */
+    .card-scene {
+      width: 100%;
+      max-width: 640px;
+      perspective: 1000px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 240px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .card.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      min-height: 240px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-front {
+      background: #fff;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    .card-back {
+      background: #1a1a2e;
+      color: #f0f2f5;
+      transform: rotateY(180deg);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+    }
+
+    .card-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+      opacity: 0.45;
+    }
+
+    .card-front .card-label { color: #764ba2; }
+    .card-back .card-label { color: #aaa; }
+
+    .card-text {
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .card-front .card-text { color: #1a1a2e; font-weight: 500; }
+    .card-back .card-text { color: #e8e8f0; }
+
+    .card-back .card-text strong { color: #a78bfa; }
+    .card-back .card-text em { color: #f9c74f; font-style: normal; font-weight: 600; }
+
+    .flip-hint {
+      font-size: 0.75rem;
+      color: #aaa;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 640px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 10px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.35; cursor: default; }
+
+    .btn-got {
+      background: #2ecc71;
+      color: #fff;
+    }
+    .btn-missed {
+      background: #e74c3c;
+      color: #fff;
+    }
+    .btn-flip {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #dde1e9;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: #764ba2; color: #764ba2; }
+
+    /* Counter */
+    .counter {
+      font-size: 0.8rem;
+      color: #999;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    /* Finished screen */
+    .finished {
+      text-align: center;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .finished h2 { font-size: 1.6rem; margin-bottom: 8px; }
+    .finished .big-score {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 16px 0;
+    }
+    .finished p { color: #666; margin-bottom: 24px; line-height: 1.6; }
+    .finished .btn-flip { max-width: 220px; margin: 0 auto; display: block; }
+
+    /* Filter row */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 640px;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 2px solid #dde1e9;
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn.active {
+      border-color: #764ba2;
+      background: #764ba2;
+      color: #fff;
+    }
+
+    @media (max-width: 480px) {
+      .card-text { font-size: 0.95rem; }
+      .btn { font-size: 0.88rem; padding: 12px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Professional Responsibility</h1>
+  <p class="subtitle">California Bar Exam Flashcards</p>
+
+  <div class="filter-row" id="filterRow"></div>
+
+  <div class="score-bar">
+    <span class="score-got">✓ Got it: <span id="gotCount">0</span></span>
+    <span class="score-missed">✗ Missed: <span id="missedCount">0</span></span>
+    <span class="score-left">Remaining: <span id="leftCount">0</span></span>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
+  </div>
+
+  <div class="topic-badge" id="topicBadge"></div>
+  <p class="counter" id="counter"></p>
+
+  <div class="card-scene" id="cardScene">
+    <div class="card" id="card" onclick="flipCard()">
+      <div class="card-face card-front">
+        <div class="card-label">Question</div>
+        <div class="card-text" id="frontText"></div>
+        <div class="flip-hint">Tap to reveal answer</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">Answer</div>
+        <div class="card-text" id="backText"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row" id="answerBtns" style="display:none">
+    <button class="btn btn-missed" onclick="markCard(false)">✗ Missed</button>
+    <button class="btn btn-got" onclick="markCard(true)">✓ Got it</button>
+  </div>
+
+  <div class="btn-row" id="flipBtnRow">
+    <button class="btn btn-flip" id="flipBtn" onclick="flipCard()">Reveal Answer</button>
+  </div>
+
+  <div class="controls-row">
+    <button class="btn-secondary" onclick="shuffleDeck()">⇄ Shuffle</button>
+    <button class="btn-secondary" onclick="restartDeck()">↺ Restart</button>
+    <button class="btn-secondary" onclick="missedOnly()">★ Missed Only</button>
+  </div>
+
+  <div class="finished" id="finishedScreen" style="display:none">
+    <h2>Deck Complete 🎉</h2>
+    <div class="big-score" id="finalScore"></div>
+    <p id="finalMsg"></p>
+    <button class="btn btn-flip" onclick="restartDeck()">Play Again</button>
+  </div>
+
+  <script src="cards.js"></script>
+  <script>
+    // --- State ---
+    let deck = [];
+    let currentIndex = 0;
+    let got = 0;
+    let missed = 0;
+    let isFlipped = false;
+    let activeFilter = 'All';
+    let missedIds = new Set();
+
+    // Build unique topic list
+    const allTopics = ['All', ...new Set(cards.map(c => {
+      // Group by broad topic
+      const t = c.topic;
+      if (t.includes('Creation')) return 'Creation of Relationship';
+      if (t.includes('COI') || t.includes('Loyalty') || t.includes('Imputed') || t.includes('Org')) return 'Duty of Loyalty / COI';
+      if (t.includes('Confidentiality') || t.includes('Privilege') || t.includes('Work Product')) return 'Confidentiality & Privilege';
+      if (t.includes('Fee') || t.includes('Trust') || t.includes('Retainer') || t.includes('Flat') || t.includes('Referral') || t.includes('Safekeeping') || t.includes('Advance')) return 'Fees & Safekeeping';
+      if (t.includes('Competence') || t.includes('Diligence') || t.includes('Scope')) return 'Competence & Diligence';
+      if (t.includes('Withdrawal')) return 'Withdrawal';
+      if (t.includes('Advertising') || t.includes('Solicitation') || t.includes('UPL') || t.includes('Runner')) return 'Advertising & Solicitation';
+      if (t.includes('Supervision') || t.includes('Subordinate') || t.includes('Managerial') || t.includes('Liability for Other')) return 'Supervision';
+      if (t.includes('Candor') || t.includes('Perjury')) return 'Duty of Candor';
+      if (t.includes('Fairness') || t.includes('Witness') || t.includes('Publicity') || t.includes('Prosecutor') || t.includes('Represented') || t.includes('Unrepresented') || t.includes('Inadvertent')) return 'Fairness & Litigation';
+      if (t.includes('Reporting') || t.includes('Public') || t.includes('Threat')) return 'Reporting & Integrity';
+      if (t.includes('Business') || t.includes('Literary') || t.includes('Gift') || t.includes('Malpractice') || t.includes('Financial Assist')) return 'Client-Lawyer Conflicts';
+      return t;
+    }))];
+
+    function getCardsByFilter(filter) {
+      if (filter === 'All') return [...cards];
+      const map = {
+        'Creation of Relationship': c => c.topic.includes('Creation'),
+        'Duty of Loyalty / COI': c => c.topic.includes('COI') || c.topic.includes('Loyalty') || c.topic.includes('Imputed') || c.topic.includes('Org'),
+        'Confidentiality & Privilege': c => c.topic.includes('Confidentiality') || c.topic.includes('Privilege') || c.topic.includes('Work Product'),
+        'Fees & Safekeeping': c => c.topic.includes('Fee') || c.topic.includes('Trust') || c.topic.includes('Retainer') || c.topic.includes('Flat') || c.topic.includes('Referral') || c.topic.includes('Safekeeping') || c.topic.includes('Advance'),
+        'Competence & Diligence': c => c.topic.includes('Competence') || c.topic.includes('Diligence') || c.topic.includes('Scope'),
+        'Withdrawal': c => c.topic.includes('Withdrawal'),
+        'Advertising & Solicitation': c => c.topic.includes('Advertising') || c.topic.includes('Solicitation') || c.topic.includes('UPL') || c.topic.includes('Runner'),
+        'Supervision': c => c.topic.includes('Supervision') || c.topic.includes('Subordinate') || c.topic.includes('Managerial') || c.topic.includes('Liability for Other'),
+        'Duty of Candor': c => c.topic.includes('Candor') || c.topic.includes('Perjury'),
+        'Fairness & Litigation': c => c.topic.includes('Fairness') || c.topic.includes('Witness') || c.topic.includes('Publicity') || c.topic.includes('Prosecutor') || c.topic.includes('Represented') || c.topic.includes('Unrepresented') || c.topic.includes('Inadvertent'),
+        'Reporting & Integrity': c => c.topic.includes('Reporting') || c.topic.includes('Public') || c.topic.includes('Threat'),
+        'Client-Lawyer Conflicts': c => c.topic.includes('Business') || c.topic.includes('Literary') || c.topic.includes('Gift') || c.topic.includes('Malpractice') || c.topic.includes('Financial Assist'),
+      };
+      return cards.filter(map[filter] || (() => true));
+    }
+
+    function buildFilterRow() {
+      const row = document.getElementById('filterRow');
+      row.innerHTML = '';
+      // Only show high-level filters to keep it clean
+      const filters = ['All', 'Duty of Loyalty / COI', 'Confidentiality & Privilege', 'Fees & Safekeeping', 'Withdrawal', 'Advertising & Solicitation', 'Duty of Candor', 'Fairness & Litigation', 'Reporting & Integrity'];
+      filters.forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (f === activeFilter ? ' active' : '');
+        btn.textContent = f;
+        btn.onclick = () => { activeFilter = f; buildFilterRow(); loadDeck(); };
+        row.appendChild(btn);
+      });
+    }
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function loadDeck(shuffled = false) {
+      deck = getCardsByFilter(activeFilter);
+      if (shuffled) shuffle(deck);
+      currentIndex = 0;
+      got = 0;
+      missed = 0;
+      missedIds = new Set();
+      document.getElementById('finishedScreen').style.display = 'none';
+      document.getElementById('cardScene').style.display = '';
+      document.getElementById('flipBtnRow').style.display = '';
+      showCard();
+    }
+
+    function showCard() {
+      if (currentIndex >= deck.length) { showFinished(); return; }
+      const c = deck[currentIndex];
+      document.getElementById('frontText').innerHTML = c.front;
+      document.getElementById('backText').innerHTML = c.back;
+      document.getElementById('topicBadge').textContent = c.topic;
+      document.getElementById('counter').textContent = `Card ${currentIndex + 1} of ${deck.length}`;
+      isFlipped = false;
+      document.getElementById('card').classList.remove('flipped');
+      document.getElementById('answerBtns').style.display = 'none';
+      document.getElementById('flipBtnRow').style.display = '';
+      updateScoreBar();
+      updateProgress();
+    }
+
+    function flipCard() {
+      if (isFlipped) return;
+      isFlipped = true;
+      document.getElementById('card').classList.add('flipped');
+      document.getElementById('answerBtns').style.display = 'flex';
+      document.getElementById('flipBtnRow').style.display = 'none';
+    }
+
+    function markCard(correct) {
+      if (correct) { got++; }
+      else { missed++; missedIds.add(deck[currentIndex].id); }
+      currentIndex++;
+      showCard();
+    }
+
+    function updateScoreBar() {
+      document.getElementById('gotCount').textContent = got;
+      document.getElementById('missedCount').textContent = missed;
+      document.getElementById('leftCount').textContent = deck.length - currentIndex;
+    }
+
+    function updateProgress() {
+      const pct = deck.length > 0 ? (currentIndex / deck.length) * 100 : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function showFinished() {
+      document.getElementById('cardScene').style.display = 'none';
+      document.getElementById('flipBtnRow').style.display = 'none';
+      document.getElementById('answerBtns').style.display = 'none';
+      document.getElementById('finishedScreen').style.display = 'block';
+      const total = got + missed;
+      const pct = total > 0 ? Math.round((got / total) * 100) : 0;
+      document.getElementById('finalScore').textContent = pct + '%';
+      let msg = '';
+      if (pct === 100) msg = `Perfect! ${got}/${total} correct. You know this cold.`;
+      else if (pct >= 80) msg = `Strong — ${got}/${total} correct. Review the ${missed} you missed.`;
+      else if (pct >= 60) msg = `Getting there — ${got}/${total} correct. Hit 'Missed Only' to drill the gaps.`;
+      else msg = `${got}/${total} correct. Use 'Missed Only' to focus on what needs work.`;
+      document.getElementById('finalMsg').textContent = msg;
+      updateProgress();
+    }
+
+    function shuffleDeck() { loadDeck(true); }
+    function restartDeck() { loadDeck(false); }
+    function missedOnly() {
+      if (missedIds.size === 0) { alert('No missed cards yet! Complete the deck first.'); return; }
+      deck = cards.filter(c => missedIds.has(c.id));
+      currentIndex = 0;
+      got = 0;
+      missed = 0;
+      document.getElementById('finishedScreen').style.display = 'none';
+      document.getElementById('cardScene').style.display = '';
+      document.getElementById('flipBtnRow').style.display = '';
+      showCard();
+    }
+
+    // Init
+    buildFilterRow();
+    loadDeck();
+  </script>
+</body>
+</html>
